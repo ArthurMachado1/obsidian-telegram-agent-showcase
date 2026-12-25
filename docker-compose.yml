@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    container_name: obsidian-telegram-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - VAULT_LOCAL_PATH=/app/data/vault
+    volumes:
+      - vault_data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  vault_data:
